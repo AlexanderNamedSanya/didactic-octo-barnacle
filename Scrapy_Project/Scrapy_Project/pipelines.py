@@ -14,7 +14,7 @@ class ScrapyProjectPipeline:
 
         item["timestamp"] = datetime.now().isoformat()
 
-        marketing_tags = item['marketing_tags']
+        marketing_tags = item['marketing_tags'] if item['marketing_tags'] else []
         item['marketing_tags'] = []
         for tag in marketing_tags:
             item['marketing_tags'] += [tag.get('title')]
@@ -28,18 +28,24 @@ class ScrapyProjectPipeline:
                 item['brand'] = value
                 break
 
-        def sections(section):
-            if section.get('parent', None):
-                return [section.get('parent')] + [section.get('name')]
-            return [section.get('name')]
-        item['section'] = sections(item['section'])
+
+        sections = item['section']
+        item['section'] = [sections.get('name'), '']
+        parent = sections.get('parent')
+        while parent and parent is not None:
+            item['section'] = [parent.get('name', '')] + item['section']
+            parent = parent.get('parent', {})
 
         sale_tag = ''
+        if item['price_data']['original'] is None:
+            item['price_data']['original'] = item['price_data']['current']
         if item['price_data']['current'] != item['price_data']['original']:
             sale = int((1 - item['price_data']['current'] / item['price_data']['original']) * 100)
             sale_tag = f'Скидка {sale}%'
         item['price_data']['sale_tag'] = sale_tag
 
+        stock = item['stock']
+        item['stock'] = {}
         item['stock']['in_stock'] = item['stock'].get('title', '') == 'Есть в наличии'
         item['stock']['count'] = sum(int(store.get('quantity', '0').split()[0]) for store in item['stock'].get('stores', []))
 
