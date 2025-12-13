@@ -30,7 +30,7 @@ class ScrapyProjectPipeline:
 
 
         sections = item['section']
-        item['section'] = [sections.get('name'), '']
+        item['section'] = [sections.get('name')]
         parent = sections.get('parent')
         while parent and parent is not None:
             item['section'] = [parent.get('name', '')] + item['section']
