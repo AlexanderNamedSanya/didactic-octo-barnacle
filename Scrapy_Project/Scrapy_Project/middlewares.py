@@ -3,11 +3,23 @@
 # See documentation in:
 # https://docs.scrapy.org/en/latest/topics/spider-middleware.html
 
+import random
 from scrapy import signals
 
 # useful for handling different item types with a single interface
 from itemadapter import ItemAdapter
 
+
+class ProxyMiddleware:
+    def __init__(self, proxies):
+        self.proxies = proxies
+
+    @classmethod
+    def from_crawler(cls, crawler):
+        return cls(proxies=crawler.settings.getlist("PROXY_LIST"))
+
+    def process_request(self, request, spider):
+        request.meta["proxy"] = random.choice(self.proxies)
 
 class ScrapyProjectSpiderMiddleware:
     # Not all methods need to be defined. If a method is not defined,

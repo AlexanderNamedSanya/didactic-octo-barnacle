@@ -11,6 +11,26 @@ BOT_NAME = "Scrapy_Project"
 
 SPIDER_MODULES = ["Scrapy_Project.spiders"]
 NEWSPIDER_MODULE = "Scrapy_Project.spiders"
+PROXY_LIST = [
+    "http://74.50.77.58:9090",
+    "http://159.223.32.95:8080",
+    "http://89.110.80.195:10149",
+    "http://173.249.205.117:8888",
+    "http://8.219.97.248:80",
+    "http://154.65.39.8:80",
+    "http://188.166.229.121:80",
+    "http://34.135.166.24:80",
+    "http://65.108.209.73:80",
+    "http://132.226.235.199:1080",
+    "http://154.17.224.118:80",
+    "http://202.133.88.173:80",
+    "http://212.227.65.114:80",
+    "http://5.202.176.42:80",
+    "http://87.98.173.34:80",
+    "http://79.174.12.190:80",
+    "http://85.214.204.79:80",
+    "http://83.217.162.15:80",
+]
 
 
 ADDONS = {}
@@ -49,9 +69,9 @@ DEFAULT_REQUEST_HEADERS = {
 
 # Enable or disable downloader middlewares
 # See https://docs.scrapy.org/en/latest/topics/downloader-middleware.html
-#DOWNLOADER_MIDDLEWARES = {
-#    "Scrapy_Project.middlewares.ScrapyProjectDownloaderMiddleware": 543,
-#}
+DOWNLOADER_MIDDLEWARES = {
+   "Scrapy_Project.middlewares.ProxyMiddleware": 543,
+}
 
 # Enable or disable extensions
 # See https://docs.scrapy.org/en/latest/topics/extensions.html
