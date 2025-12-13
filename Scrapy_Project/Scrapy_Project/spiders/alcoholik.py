@@ -7,8 +7,7 @@ from scrapy.spiders import CrawlSpider, Rule
 class AlcoholikSpider(CrawlSpider):
     name = "alcoholik"
     allowed_domains = ["alkoteka.com"]
-    # categories = ['vino', 'slaboalkogolnye-napitki-2', 'krepkiy-alkogol']
-    categories = ['slaboalkogolnye-napitki-2']
+    categories = ['vino', 'slaboalkogolnye-napitki-2', 'krepkiy-alkogol']
     city_id = '4a70f9e0-46ae-11e7-83ff-00155d026416'
 
     def start_requests(self):
